@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vista "emparejados" del widget: se muestra en el mismo widget al tocar el icono de lista. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/bg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY" />
+
+    <LinearLayout
+        android:id="@+id/content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="8dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/back"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:contentDescription="Volver a emparejados"
+            android:padding="9dp"
+            android:src="@drawable/ic_back"
+            android:visibility="gone" />
+
+        <TextView android:fontFamily="@font/f4_mono"
+            android:id="@+id/title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:paddingStart="6dp"
+            android:text="Emparejados · toca para conectar"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView android:fontFamily="@font/f4_mono"
+            android:id="@+id/more"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="6dp"
+            android:text="Ver más…"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/refresh"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:contentDescription="Actualizar: volver a buscar"
+            android:padding="9dp"
+            android:src="@drawable/ic_refresh" />
+
+        <ImageView
+            android:id="@+id/add"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:contentDescription="Emparejar dispositivo nuevo"
+            android:padding="9dp"
+            android:src="@drawable/ic_add" />
+
+        <ImageView
+            android:id="@+id/close"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:contentDescription="Volver al reloj"
+            android:padding="9dp"
+            android:src="@drawable/ic_close" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <ImageView android:id="@+id/bl0" android:layout_width="32dp" android:layout_height="36sp" android:padding="6dp"
+            android:scaleType="fitCenter" android:src="@drawable/ic_bell" android:visibility="gone" />
+        <ViewFlipper
+            android:id="@+id/fl0"
+            android:layout_width="0dp"
+                android:layout_weight="1"
+            android:layout_height="36sp"
+            android:inAnimation="@android:anim/fade_in"
+            android:outAnimation="@android:anim/fade_out"
+            android:visibility="gone">
+            <!-- cara 0: sin señal (gris y tachado); cara 1: encontrado -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+                android:gravity="center_vertical" android:orientation="horizontal"
+                android:paddingStart="6dp" android:paddingEnd="6dp">
+                <TextView android:fontFamily="@font/f4_mono" android:id="@+id/na0" android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:textSize="16sp" />
+                <TextView android:fontFamily="@font/f4_mono" android:id="@+id/sa0" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:paddingStart="8dp" android:textSize="13sp" android:textStyle="bold" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+                android:gravity="center_vertical" android:orientation="horizontal"
+                android:paddingStart="6dp" android:paddingEnd="6dp">
+                <TextView android:fontFamily="@font/f4_mono" android:id="@+id/nb0" android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:textSize="16sp" />
+                <ImageView android:id="@+id/bb0" android:layout_width="22dp" android:layout_height="16dp"
+                    android:layout_marginStart="8dp" android:importantForAccessibility="no"
+                    android:scaleType="fitCenter" android:visibility="gone" />
+                <TextView android:fontFamily="@font/f4_mono" android:id="@+id/sb0" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:paddingStart="8dp" android:textSize="13sp" android:textStyle="bold" />
+            </LinearLayout>
+        </ViewFlipper>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <ImageView android:id="@+id/bl1" android:layout_width="32dp" android:layout_height="36sp" android:padding="6dp"
+            android:scaleType="fitCenter" android:src="@drawable/ic_bell" android:visibility="gone" />
+        <ViewFlipper
+            android:id="@+id/fl1"
+            android:layout_width="0dp"
+                android:layout_weight="1"
+            android:layout_height="36sp"
+            android:inAnimation="@android:anim/fade_in"
+            android:outAnimation="@android:anim/fade_out"
+            android:visibility="gone">
+            <!-- cara 0: sin señal (gris y tachado); cara 1: encontrado -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+                android:gravity="center_vertical" android:orientation="horizontal"
+                android:paddingStart="6dp" android:paddingEnd="6dp">
+                <TextView android:fontFamily="@font/f4_mono" android:id="@+id/na1" android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:textSize="16sp" />
+                <TextView android:fontFamily="@font/f4_mono" android:id="@+id/sa1" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:paddingStart="8dp" android:textSize="13sp" android:textStyle="bold" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+                android:gravity="center_vertical" android:orientation="horizontal"
+                android:paddingStart="6dp" android:paddingEnd="6dp">
+                <TextView android:fontFamily="@font/f4_mono" android:id="@+id/nb1" android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:textSize="16sp" />
+                <ImageView android:id="@+id/bb1" android:layout_width="22dp" android:layout_height="16dp"
+                    android:layout_marginStart="8dp" android:importantForAccessibility="no"
+                    android:scaleType="fitCenter" android:visibility="gone" />
+                <TextView android:fontFamily="@font/f4_mono" android:id="@+id/sb1" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:paddingStart="8dp" android:textSize="13sp" android:textStyle="bold" />
+            </LinearLayout>
+        </ViewFlipper>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <ImageView android:id="@+id/bl2" android:layout_width="32dp" android:layout_height="36sp" android:padding="6dp"
+            android:scaleType="fitCenter" android:src="@drawable/ic_bell" android:visibility="gone" />
+        <ViewFlipper
+            android:id="@+id/fl2"
+            android:layout_width="0dp"
+                android:layout_weight="1"
+            android:layout_height="36sp"
+            android:inAnimation="@android:anim/fade_in"
+            android:outAnimation="@android:anim/fade_out"
+            android:visibility="gone">
+            <!-- cara 0: sin señal (gris y tachado); cara 1: encontrado -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+                android:gravity="center_vertical" android:orientation="horizontal"
+                android:paddingStart="6dp" android:paddingEnd="6dp">
+                <TextView android:fontFamily="@font/f4_mono" android:id="@+id/na2" android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:textSize="16sp" />
+                <TextView android:fontFamily="@font/f4_mono" android:id="@+id/sa2" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:paddingStart="8dp" android:textSize="13sp" android:textStyle="bold" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+                android:gravity="center_vertical" android:orientation="horizontal"
+                android:paddingStart="6dp" android:paddingEnd="6dp">
+                <TextView android:fontFamily="@font/f4_mono" android:id="@+id/nb2" android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:textSize="16sp" />
+                <ImageView android:id="@+id/bb2" android:layout_width="22dp" android:layout_height="16dp"
+                    android:layout_marginStart="8dp" android:importantForAccessibility="no"
+                    android:scaleType="fitCenter" android:visibility="gone" />
+                <TextView android:fontFamily="@font/f4_mono" android:id="@+id/sb2" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:paddingStart="8dp" android:textSize="13sp" android:textStyle="bold" />
+            </LinearLayout>
+        </ViewFlipper>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <ImageView android:id="@+id/bl3" android:layout_width="32dp" android:layout_height="36sp" android:padding="6dp"
+            android:scaleType="fitCenter" android:src="@drawable/ic_bell" android:visibility="gone" />
+        <ViewFlipper
+            android:id="@+id/fl3"
+            android:layout_width="0dp"
+                android:layout_weight="1"
+            android:layout_height="36sp"
+            android:inAnimation="@android:anim/fade_in"
+            android:outAnimation="@android:anim/fade_out"
+            android:visibility="gone">
+            <!-- cara 0: sin señal (gris y tachado); cara 1: encontrado -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+                android:gravity="center_vertical" android:orientation="horizontal"
+                android:paddingStart="6dp" android:paddingEnd="6dp">
+                <TextView android:fontFamily="@font/f4_mono" android:id="@+id/na3" android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:textSize="16sp" />
+                <TextView android:fontFamily="@font/f4_mono" android:id="@+id/sa3" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:paddingStart="8dp" android:textSize="13sp" android:textStyle="bold" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+                android:gravity="center_vertical" android:orientation="horizontal"
+                android:paddingStart="6dp" android:paddingEnd="6dp">
+                <TextView android:fontFamily="@font/f4_mono" android:id="@+id/nb3" android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:textSize="16sp" />
+                <ImageView android:id="@+id/bb3" android:layout_width="22dp" android:layout_height="16dp"
+                    android:layout_marginStart="8dp" android:importantForAccessibility="no"
+                    android:scaleType="fitCenter" android:visibility="gone" />
+                <TextView android:fontFamily="@font/f4_mono" android:id="@+id/sb3" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:paddingStart="8dp" android:textSize="13sp" android:textStyle="bold" />
+            </LinearLayout>
+        </ViewFlipper>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <ImageView android:id="@+id/bl4" android:layout_width="32dp" android:layout_height="36sp" android:padding="6dp"
+            android:scaleType="fitCenter" android:src="@drawable/ic_bell" android:visibility="gone" />
+        <ViewFlipper
+            android:id="@+id/fl4"
+            android:layout_width="0dp"
+                android:layout_weight="1"
+            android:layout_height="36sp"
+            android:inAnimation="@android:anim/fade_in"
+            android:outAnimation="@android:anim/fade_out"
+            android:visibility="gone">
+            <!-- cara 0: sin señal (gris y tachado); cara 1: encontrado -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+                android:gravity="center_vertical" android:orientation="horizontal"
+                android:paddingStart="6dp" android:paddingEnd="6dp">
+                <TextView android:fontFamily="@font/f4_mono" android:id="@+id/na4" android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:textSize="16sp" />
+                <TextView android:fontFamily="@font/f4_mono" android:id="@+id/sa4" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:paddingStart="8dp" android:textSize="13sp" android:textStyle="bold" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+                android:gravity="center_vertical" android:orientation="horizontal"
+                android:paddingStart="6dp" android:paddingEnd="6dp">
+                <TextView android:fontFamily="@font/f4_mono" android:id="@+id/nb4" android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:textSize="16sp" />
+                <ImageView android:id="@+id/bb4" android:layout_width="22dp" android:layout_height="16dp"
+                    android:layout_marginStart="8dp" android:importantForAccessibility="no"
+                    android:scaleType="fitCenter" android:visibility="gone" />
+                <TextView android:fontFamily="@font/f4_mono" android:id="@+id/sb4" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:paddingStart="8dp" android:textSize="13sp" android:textStyle="bold" />
+            </LinearLayout>
+        </ViewFlipper>
+        </LinearLayout>
+        </LinearLayout>
+
+        <TextView android:fontFamily="@font/f4_mono"
+            android:id="@+id/empty"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:textSize="15sp" />
+    </FrameLayout>
+
+</LinearLayout>
+</FrameLayout>

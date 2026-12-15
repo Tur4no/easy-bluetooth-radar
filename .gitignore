@@ -1,0 +1,16 @@
+# Solo se sube el código: todo lo demás de la raíz queda fuera
+/*
+!/.gitignore
+!/Frontend/
+!/README.md
+!/LICENSE
+
+# Dentro de Frontend: rutas locales, compilaciones y claves
+local.properties
+.gradle/
+.kotlin/
+build/
+*.apk
+*.aab
+*.jks
+*.keystore
