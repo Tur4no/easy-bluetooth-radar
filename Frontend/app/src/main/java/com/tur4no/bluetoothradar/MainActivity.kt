@@ -735,16 +735,27 @@ private fun Settings(st: UiStyle, current: String, onStyle: (String) -> Unit, fo
                 Divider(st)
                 FontPicker(st, wfont) { wfont = it; wprefs.edit().putInt("font", it).apply(); renderAll(ctx) }
                 Divider(st)
-                PrefSwitch(st, wprefs, "Emparejamiento experimental", "pair_exp", true) { renderAll(ctx) }
-                var bells by remember { mutableStateOf(bellsOn(ctx)) }
-                Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).toggleable(bells, role = Role.Switch) {
-                    bells = it; setBellsOn(ctx, it); renderAll(ctx)
-                    if (it) { alertChannel(ctx); if (!notificationsOn(ctx)) onPermissions() }
+                Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).toggleable(btAcc && bgOk, role = Role.Switch) {
+                    if (!bgOk) askBg.launch(BG) // sin el permiso, tocar pide la ubicación "todo el tiempo"
+                    else { btAcc = !btAcc; wprefs.edit().putBoolean("bt_access", btAcc).apply(); renderAll(ctx) }
                 }, verticalAlignment = Alignment.CenterVertically) {
-                    Text("Aviso de desconexión", color = st.fg, fontSize = 16.sp, modifier = Modifier.weight(1f))
-                    Knob(st, bells)
+                    Text("Acceso a Bluetooth", color = st.fg, fontSize = 16.sp, modifier = Modifier.weight(1f))
+                    Knob(st, btAcc && bgOk)
                 }
-                if (bells) Text("Toca la campanita de cada equipo en la lista del widget. Las notificaciones deben estar permitidas.", color = st.muted, fontSize = 13.sp, modifier = Modifier.padding(bottom = 8.dp))
+                if (!bgOk) Text("Requiere permisos especiales: ubicación, permitir todo el tiempo.", color = st.muted, fontSize = 13.sp, modifier = Modifier.padding(bottom = 8.dp))
+                Divider(st)
+                if (btAcc && bgOk) {
+                    PrefSwitch(st, wprefs, "Emparejamiento experimental", "pair_exp", true) { renderAll(ctx) }
+                    var bells by remember { mutableStateOf(bellsOn(ctx)) }
+                    Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).toggleable(bells, role = Role.Switch) {
+                        bells = it; setBellsOn(ctx, it); renderAll(ctx)
+                        if (it) { alertChannel(ctx); if (!notificationsOn(ctx)) onPermissions() }
+                    }, verticalAlignment = Alignment.CenterVertically) {
+                        Text("Aviso de desconexión", color = st.fg, fontSize = 16.sp, modifier = Modifier.weight(1f))
+                        Knob(st, bells)
+                    }
+                    if (bells) Text("Toca la campanita de cada equipo en la lista del widget. Las notificaciones deben estar permitidas.", color = st.muted, fontSize = 13.sp, modifier = Modifier.padding(bottom = 8.dp))
+                }
                 if (!fineOk) { // solo sin permiso de ubicación hace falta escribir la ciudad
                     Text("Ubicación clima", color = st.fg, fontSize = 16.sp, modifier = Modifier.padding(top = 10.dp, bottom = 6.dp))
                     BasicTextField(
@@ -758,15 +769,6 @@ private fun Settings(st: UiStyle, current: String, onStyle: (String) -> Unit, fo
                     )
                 }
                 Spacer(Modifier.height(12.dp))
-                Divider(st)
-                Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).toggleable(btAcc && bgOk, role = Role.Switch) {
-                    if (!bgOk) askBg.launch(BG) // sin el permiso, tocar pide la ubicación "todo el tiempo"
-                    else { btAcc = !btAcc; wprefs.edit().putBoolean("bt_access", btAcc).apply(); renderAll(ctx) }
-                }, verticalAlignment = Alignment.CenterVertically) {
-                    Text("Acceso a Bluetooth", color = st.fg, fontSize = 16.sp, modifier = Modifier.weight(1f))
-                    Knob(st, btAcc && bgOk)
-                }
-                if (!bgOk) Text("Requiere permisos especiales: ubicación, permitir todo el tiempo.", color = st.muted, fontSize = 13.sp, modifier = Modifier.padding(bottom = 8.dp))
                 Divider(st)
                 Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).clickable(role = Role.Button, onClick = onPermissions), verticalAlignment = Alignment.CenterVertically) {
                     Text("Permisos", color = st.fg, fontSize = 16.sp, modifier = Modifier.weight(1f))
