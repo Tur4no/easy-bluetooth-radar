@@ -11,7 +11,7 @@ App Android para encontrar aparatos Bluetooth perdidos: auriculares, parlantes, 
 
 ## Capturas
 
-<!-- Cada imagen va en la carpeta capturas/; reemplazar "Pendiente" por <img src="capturas/NOMBRE.png" width="240">. Ocultar las direcciones Bluetooth antes. -->
+<!-- Pendiente: las imágenes van en la carpeta capturas/, con las direcciones Bluetooth ocultas. -->
 
 | Lista de aparatos | Radar | Widget |
 |:---:|:---:|:---:|
@@ -71,4 +71,4 @@ La lista de aparatos Bluetooth no se envía a ningún sitio.
 
 MIT. Ver [LICENSE](LICENSE).
 
-Las fuentes incluidas tienen sus propias licencias (SIL OFL 1.1 y, en Special Elite, Apache 2.0). Están en `Frontend/app/src/main/assets/licenses/` y en la app, en Permisos → Licencias.
+Las fuentes incluidas tienen sus propias licencias (SIL OFL 1.1 y, en Special Elite, Apache 2.0). Están en `Frontend/app/src/main/assets/licenses/` y en la app, en la pantalla Permisos, dentro de Licencias.
