@@ -6,27 +6,40 @@ App Android para encontrar aparatos Bluetooth perdidos: auriculares, parlantes, 
 
 - Busca aparatos cercanos, Bluetooth clásico y de bajo consumo (BLE), y muestra la intensidad de cada señal.
 - Radar para acercarte a uno: indica la distancia aproximada y, al girar con el teléfono, la dirección probable.
-- Muestra en verde los aparatos ya conectados.
+- Marca en verde los aparatos conectados y muestra su batería, si el aparato la informa.
 - Seis apariencias: Radar, Claro, Cálido, Terminal, Pop y Cristal.
-- Cinco widgets de inicio con hora, clima, interruptor de Bluetooth y lista de emparejados.
+
+## Widgets
+
+Cinco widgets de inicio con hora, fecha y clima, interruptor de Bluetooth y lista de aparatos emparejados.
+
+- El clima se actualiza cada 30 minutos, más o menos: Android puede demorarlo para ahorrar batería.
+- Con la ubicación en segundo plano, el widget toma tu posición sin que abras la app.
+- Si activas **Aviso de desconexión** en Ajustes, cada aparato de la lista tiene una campanita. Encendida, te avisa cuando se desconecta o sale de alcance.
+
+## Instalar
+
+Requiere Android 9 o superior y Bluetooth LE. Descarga el APK desde [Releases](https://github.com/Tur4no/easy-bluetooth-radar/releases) y ábrelo en el teléfono. Android te va a pedir permiso para instalar apps fuera de la tienda.
+
+La primera vez aparece la pantalla **Permisos**. Solo el primer acceso es obligatorio; puedes volver a esa pantalla desde Ajustes.
 
 ## Límites
 
 - La señal sirve de orientación: paredes, cuerpos y muebles la alteran.
 - Android no informa la señal de un aparato clásico que ya está conectado, así que no se puede rastrear en ese estado.
+- No todos los aparatos informan su batería. Muchos relojes y pulseras solo se la pasan a su propia app.
+- El aviso de desconexión llega cuando se corta la conexión, es decir, cuando ya te alejaste varios metros.
 
-## Instalar y compilar
+## Compilar
 
-Requiere Android 9 o superior y Bluetooth LE.
-
-Para compilar hacen falta JDK 17 y el SDK de Android 35. Define la variable `ANDROID_HOME` con la carpeta del SDK y ejecuta:
+Hacen falta JDK 17 y el SDK de Android 35. Define la variable `ANDROID_HOME` con la carpeta del SDK y ejecuta:
 
 ```bash
 cd Frontend
 ./gradlew assembleRelease
 ```
 
-En Windows, `.\gradlew.bat assembleRelease`. El APK queda en `Frontend/app/build/outputs/apk/release/`. Se firma con la clave de depuración, que sirve para instalarlo a mano pero no para publicarlo en una tienda.
+En Windows, `.\gradlew.bat assembleRelease`. El APK queda en `Frontend/app/build/outputs/apk/release/`, firmado con la clave de depuración: sirve para instalarlo a mano, no para publicarlo.
 
 La app apunta a Android 12L (`targetSdk 32`) a propósito: a partir de Android 13, una app ya no puede encender ni apagar el Bluetooth, y el widget lo necesita.
 
@@ -34,12 +47,12 @@ La app apunta a Android 12L (`targetSdk 32`) a propósito: a partir de Android 1
 
 | Permiso | Para qué |
 |---|---|
-| Bluetooth (buscar y conectar) | Encontrar aparatos y leer su señal |
-| Ubicación precisa | Android la exige para buscar por Bluetooth; también sirve para el clima del widget |
-| Ubicación en segundo plano | Que el widget busque y actualice el clima con la app cerrada |
+| Bluetooth (buscar y conectar) | Encontrar aparatos y leer su señal y batería |
+| Ubicación precisa | Android la exige para buscar por Bluetooth; también sirve para el clima |
+| Ubicación en segundo plano (opcional) | Que el widget actualice tu ubicación y maneje el Bluetooth |
+| Datos en segundo plano (opcional) | Que el ahorro de batería no le corte internet al widget |
+| Notificaciones (opcional) | Avisarte cuando un aparato con la campanita se desconecta |
 | Internet | Clima y nombre de la localidad |
-| Sin restricciones de batería (opcional) | Que el ahorro de batería no le corte internet al widget |
-| Notificaciones (opcional) | Avisar si un equipo con la campanita se desconecta |
 | Vibración | Aviso al acercarte |
 | Alarmas | Abrir la lista de alarmas desde el widget |
 
@@ -47,11 +60,14 @@ La app apunta a Android 12L (`targetSdk 32`) a propósito: a partir de Android 1
 
 La app no tiene cuentas, publicidad ni estadísticas. Para el clima del widget se conecta con servicios externos:
 
-- [Open-Meteo](https://open-meteo.com/): recibe tus coordenadas para el pronóstico, o el nombre de la ciudad si la escribes a mano.
+- [Open-Meteo](https://open-meteo.com/): recibe tus coordenadas para el pronóstico, o el nombre de la ciudad si la escribes a mano. Sus datos se publican con licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - El buscador de direcciones de Android (en la mayoría de los teléfonos, el de Google): recibe tus coordenadas para devolver el nombre de la localidad. Si no lo da, la app te pide escribirlo y ese texto queda en el teléfono.
-- Datos del clima: [Open-Meteo](https://open-meteo.com/), con licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - AccuWeather: solo si tocas el clima y el teléfono no tiene una app de clima compatible; se abre en el navegador con tus coordenadas o la ciudad.
 
 La lista de aparatos Bluetooth no se envía a ningún sitio.
 
-## Licencia  MIT. Ver [LICENSE](LICENSE).  Las fuentes incluidas tienen sus propias licencias (SIL OFL 1.1 y, en Special Elite, Apache 2.0), en `Frontend/app/src/main/assets/licenses/`; también van dentro del APK.
+## Licencia
+
+MIT. Ver [LICENSE](LICENSE).
+
+Las fuentes incluidas tienen sus propias licencias (SIL OFL 1.1 y, en Special Elite, Apache 2.0). Están en `Frontend/app/src/main/assets/licenses/` y en la app, en Permisos → Licencias.
