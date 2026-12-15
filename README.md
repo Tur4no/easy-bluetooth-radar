@@ -14,14 +14,14 @@ App Android para encontrar aparatos Bluetooth perdidos: auriculares, parlantes, 
 Cinco widgets de inicio con hora, fecha y clima, interruptor de Bluetooth y lista de aparatos emparejados.
 
 - El clima se actualiza cada 30 minutos, más o menos: Android puede demorarlo para ahorrar batería.
-- Con la ubicación en segundo plano, el widget toma tu posición sin que abras la app.
-- Si activas **Aviso de desconexión** en Ajustes, cada aparato de la lista tiene una campanita. Encendida, te avisa cuando se desconecta o sale de alcance.
+- Con la ubicación en segundo plano, el widget sabe dónde estás aunque la app esté cerrada.
+- Con **Aviso de desconexión** (en Ajustes), cada aparato de la lista tiene una campanita. Encendida, avisa cuando ese aparato se desconecta o sale de alcance.
 
-## Instalar
+## Instalación
 
-Requiere Android 9 o superior y Bluetooth LE. Descarga el APK desde [Releases](https://github.com/Tur4no/easy-bluetooth-radar/releases) y ábrelo en el teléfono. Android te va a pedir permiso para instalar apps fuera de la tienda.
+Funciona en Android 9 o superior con Bluetooth LE. El APK está en [Releases](https://github.com/Tur4no/easy-bluetooth-radar/releases); como no viene de una tienda, Android pide una autorización la primera vez.
 
-La primera vez aparece la pantalla **Permisos**. Solo el primer acceso es obligatorio; puedes volver a esa pantalla desde Ajustes.
+Al abrirla aparece la pantalla **Permisos**. Solo el primer acceso es obligatorio, y la pantalla queda disponible en Ajustes.
 
 ## Límites
 
@@ -30,18 +30,11 @@ La primera vez aparece la pantalla **Permisos**. Solo el primer acceso es obliga
 - No todos los aparatos informan su batería. Muchos relojes y pulseras solo se la pasan a su propia app.
 - El aviso de desconexión llega cuando se corta la conexión, es decir, cuando ya te alejaste varios metros.
 
-## Compilar
+## Para desarrolladores
 
-Hacen falta JDK 17 y el SDK de Android 35. Define la variable `ANDROID_HOME` con la carpeta del SDK y ejecuta:
+El proyecto está en la carpeta `Frontend`, escrito en Kotlin con Jetpack Compose. Se abre y se compila con Android Studio (JDK 17 y SDK de Android 35).
 
-```bash
-cd Frontend
-./gradlew assembleRelease
-```
-
-En Windows, `.\gradlew.bat assembleRelease`. El APK queda en `Frontend/app/build/outputs/apk/release/`, firmado con la clave de depuración: sirve para instalarlo a mano, no para publicarlo.
-
-La app apunta a Android 12L (`targetSdk 32`) a propósito: a partir de Android 13, una app ya no puede encender ni apagar el Bluetooth, y el widget lo necesita.
+La app apunta a Android 12L (`targetSdk 32`) a propósito: a partir de Android 13 una app ya no puede encender ni apagar el Bluetooth, y el widget lo necesita.
 
 ## Permisos
 
