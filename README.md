@@ -9,6 +9,14 @@ App Android para encontrar aparatos Bluetooth perdidos: auriculares, parlantes, 
 - Marca en verde los aparatos conectados y muestra su batería, si el aparato la informa.
 - Seis apariencias: Radar, Claro, Cálido, Terminal, Pop y Cristal.
 
+## Capturas
+
+<!-- Cada imagen va en la carpeta capturas/; reemplazar "Pendiente" por <img src="capturas/NOMBRE.png" width="240">. Ocultar las direcciones Bluetooth antes. -->
+
+| Lista de aparatos | Radar | Widget |
+|:---:|:---:|:---:|
+| Pendiente | Pendiente | Pendiente |
+
 ## Widgets
 
 Cinco widgets de inicio con hora, fecha y clima, interruptor de Bluetooth y lista de aparatos emparejados.
