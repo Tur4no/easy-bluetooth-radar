@@ -15,7 +15,8 @@ private const val CHANNEL = "disconnect"
 
 internal fun notificationsOn(ctx: Context) = ctx.getSystemService(NotificationManager::class.java).areNotificationsEnabled()
 
-internal fun bellsOn(ctx: Context) = ctx.getSharedPreferences("bells", 0).getBoolean("show", false)
+// Sin acceso a Bluetooth no hay campanitas ni avisos, aunque el interruptor quede guardado en "encendido".
+internal fun bellsOn(ctx: Context) = btAccess(ctx) && ctx.getSharedPreferences("bells", 0).getBoolean("show", false)
 internal fun setBellsOn(ctx: Context, on: Boolean) = ctx.getSharedPreferences("bells", 0).edit().putBoolean("show", on).apply()
 internal fun hasBell(ctx: Context, address: String) = ctx.getSharedPreferences("bells", 0).getBoolean(address, false)
 internal fun toggleBell(ctx: Context, address: String) =
