@@ -11,11 +11,37 @@ App Android para encontrar aparatos Bluetooth perdidos: auriculares, parlantes, 
 
 ## Capturas
 
-<!-- Pendiente: las imágenes van en la carpeta capturas/, con las direcciones Bluetooth ocultas. -->
+### App
 
-| Lista de aparatos | Radar | Widget |
+| Lista de aparatos | Ajustes | Ajustes con aviso |
 |:---:|:---:|:---:|
-| Pendiente | Pendiente | Pendiente |
+| ![Lista de aparatos](capturas/app-buscar.png) | ![Ajustes](capturas/ajustes-app.png) | ![Ajustes con aviso activo](capturas/ajustes-aviso-activo.png) |
+
+### Widgets
+
+| Widget de reloj | Widget con campanitas |
+|:---:|:---:|
+| ![Widget de reloj](capturas/widget-reloj.png) | ![Widget con campanitas](capturas/widget-campanitas.png) |
+
+### Apariencias — lista de aparatos
+
+| Radar | Claro | Cálido |
+|:---:|:---:|:---:|
+| ![Radar](capturas/maquetas/skin-a-radar.png) | ![Claro](capturas/maquetas/skin-b-claro.png) | ![Cálido](capturas/maquetas/skin-c-calido.png) |
+
+| Terminal | Pop | Cristal |
+|:---:|:---:|:---:|
+| ![Terminal](capturas/maquetas/skin-d-terminal.png) | ![Pop](capturas/maquetas/skin-e-pop.png) | ![Cristal](capturas/maquetas/skin-f-cristal.png) |
+
+### Apariencias — medidor de señal
+
+| Radar | Claro | Cálido |
+|:---:|:---:|:---:|
+| ![Radar](capturas/maquetas/meter-a-radar.png) | ![Claro](capturas/maquetas/meter-b-claro.png) | ![Cálido](capturas/maquetas/meter-c-calido.png) |
+
+| Terminal | Pop | Cristal |
+|:---:|:---:|:---:|
+| ![Terminal](capturas/maquetas/meter-d-terminal.png) | ![Pop](capturas/maquetas/meter-e-pop.png) | ![Cristal](capturas/maquetas/meter-f-cristal.png) |
 
 ## Widgets
 
